@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Date Converter",
+  "version": "1.0.0",
+  "description": "Modern date converter with LOCAL ↔ UTC conversion, multiple formats, and sleek Catppuccin dark theme",
+  "permissions": [
+    "storage",
+    "clipboardWrite"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Date Converter",
+    "default_icon": {
+      "16": "icons/calendar-16x16.png",
+      "32": "icons/calendar-32x32.png",
+      "48": "icons/calendar-48x48.png",
+      "128": "icons/calendar-128x128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/calendar-16x16.png",
+    "32": "icons/calendar-32x32.png",
+    "48": "icons/calendar-48x48.png",
+    "128": "icons/calendar-128x128.png"
+  },
+  "commands": {},
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'self'"
+  }
+}

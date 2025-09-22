@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+}
+
+@layer components {
+  /* Custom scrollbar for Catppuccin theme */
+  .custom-scrollbar::-webkit-scrollbar {
+    @apply w-2;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-ctp-surface0 rounded-full;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-ctp-overlay0 rounded-full hover:bg-ctp-overlay1 transition-colors;
+  }
+
+  /* Loading spinner */
+  .spinner {
+    @apply w-6 h-6 border-2 border-ctp-surface1 border-t-ctp-blue rounded-full animate-spin;
+  }
+
+  /* Toast notification styles */
+  .toast {
+    @apply px-4 py-2 rounded-lg shadow-ctp backdrop-blur-sm border;
+  }
+  
+  .toast-success {
+    @apply bg-ctp-green/20 border-ctp-green/30 text-ctp-green;
+  }
+  
+  .toast-error {
+    @apply bg-ctp-red/20 border-ctp-red/30 text-ctp-red;
+  }
+  
+  .toast-info {
+    @apply bg-ctp-blue/20 border-ctp-blue/30 text-ctp-blue;
+  }
+
+  /* Custom button variants */
+  .btn-primary {
+    @apply bg-ctp-blue hover:bg-ctp-sapphire text-ctp-base font-medium px-4 py-2 rounded-lg 
+           transition-all duration-200 ease-in-out transform hover:scale-105 active:scale-95
+           shadow-ctp hover:shadow-ctp-lg;
+  }
+
+  .btn-secondary {
+    @apply bg-ctp-surface0 hover:bg-ctp-surface1 text-ctp-text font-medium px-4 py-2 rounded-lg 
+           transition-all duration-200 ease-in-out border border-ctp-surface1 hover:border-ctp-surface2;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent hover:bg-ctp-surface0/50 text-ctp-subtext1 hover:text-ctp-text 
+           font-medium px-3 py-2 rounded-lg transition-all duration-200 ease-in-out;
+  }
+
+  /* Custom input styles */
+  .input-field {
+    @apply bg-ctp-surface0 border border-ctp-surface1 rounded-lg px-3 py-2 text-ctp-text
+           placeholder:text-ctp-overlay0 focus:border-ctp-blue focus:ring-1 focus:ring-ctp-blue/30
+           transition-all duration-200 outline-none;
+  }
+
+  /* Mode toggle styles */
+  .mode-radio {
+    @apply sr-only;
+  }
+
+  .mode-label {
+    @apply flex-1 text-center py-2 px-4 rounded-lg cursor-pointer font-medium
+           transition-all duration-200 ease-in-out text-ctp-subtext1
+           hover:text-ctp-text hover:bg-ctp-surface0/50;
+  }
+
+  .mode-radio:checked + .mode-label {
+    @apply bg-ctp-blue text-ctp-base shadow-ctp;
+  }
+
+  /* Output format card styles */
+  .format-card {
+    @apply bg-ctp-surface0 border border-ctp-surface1 rounded-lg p-4 
+           hover:border-ctp-surface2 transition-all duration-200;
+  }
+
+  .format-value {
+    @apply font-mono text-sm bg-ctp-surface1 p-2 rounded border
+           text-ctp-text break-all select-all;
+  }
+
+  /* History item styles */
+  .history-item {
+    @apply bg-ctp-surface0 border border-ctp-surface1 rounded-lg p-3 
+           hover:border-ctp-surface2 transition-all duration-200 cursor-pointer;
+  }
+
+  /* Keyboard shortcut styles */
+  .kbd {
+    @apply bg-ctp-surface1 text-ctp-subtext1 px-2 py-1 rounded text-xs font-mono
+           border border-ctp-surface2 shadow-sm;
+  }
+}

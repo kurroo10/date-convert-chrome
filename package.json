@@ -1,0 +1,26 @@
+{
+  "name": "dateconvert",
+  "version": "1.0.0",
+  "description": "A modern, sleek Chrome extension for converting dates and times between LOCAL and UTC timezones with multiple output formats and a beautiful Catppuccin dark theme.",
+  "main": "tailwind.config.js",
+  "directories": {
+    "lib": "lib"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "minify-css": "postcss styles/popup.css -o styles/popup.min.css",
+    "minify-js": "terser scripts/dateConverter.js scripts/storage.js scripts/popup.js -o scripts/popup.min.js -c -m",
+    "minify-all": "npm run minify-css && npm run minify-js",
+    "build": "npm run minify-all && pwsh -Command \"Remove-Item -Recurse -Force build/* -ErrorAction SilentlyContinue; New-Item -ItemType Directory -Force -Path build/scripts, build/styles | Out-Null; Copy-Item -Path 'lib','icons','manifest.json' -Destination 'build' -Recurse -Force; Copy-Item -Path 'styles/popup.min.css' -Destination 'build/styles' -Force; Copy-Item -Path 'scripts/popup.min.js' -Destination 'build/scripts' -Force; Copy-Item -Path 'popup' -Destination 'build' -Recurse -Force\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "autoprefixer": "^10.4.21",
+    "cssnano": "^7.1.1",
+    "postcss": "^8.5.6",
+    "postcss-cli": "^11.0.1",
+    "terser": "^5.44.0"
+  }
+}
